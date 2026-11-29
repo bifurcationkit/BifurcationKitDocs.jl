@@ -113,6 +113,13 @@ H_{0,0}^1 & H_{0,1}^1 & H_{1,0}^1 & & & & \\
 I & & & & & & I
 \end{array}\right)$$
 
+## See also
+
+- [Strong resonance 1:2 point (R2)](@ref)
+- [Generalized period-doubling point (GPD)](@ref)
+- [Fold-Flip point (FoldFlip)](@ref)
+- [Period-Doubling / Neimark-Sacker point (PD-NS)](@ref)
+
 ## References
 
 [^Govaerts]:> Govaerts, Willy J. F. Numerical Methods for Bifurcations of Dynamical Equilibria. Philadelphia, Pa: Society for Industrial and Applied Mathematics, 2000.

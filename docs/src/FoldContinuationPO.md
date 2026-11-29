@@ -55,6 +55,12 @@ To compute the codim 2 curve of Fold points of periodic orbits, one can call [`c
 
 where `br` is a branch of periodic orbits and the options are as above except that we have an additional parameter axis `lens2` which is used to locate the bifurcation points.
 
+## See also
+
+- [Strong resonance 1:1 point (R1)](@ref)
+- [Fold-Neimark-Sacker point (FoldNS)](@ref)
+- [Fold-Flip point (FoldFlip)](@ref)
+
 ## References
 
 [^Govaerts]:> MATCONT: Continuation toolbox for ODEs in Matlab, Govaerts, W and Kuznetsov, Yu A and Meijer, H G E and Al-Hdaibat, B and De Witte, V and Dhooge, A and Mestrom, W and Neirynck, N and Riet, A M and Sautois, B, 2019
