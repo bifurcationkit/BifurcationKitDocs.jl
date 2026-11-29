@@ -39,9 +39,9 @@ The call `get_normal_form(br, ind_bif)` returns a `Cusp` point with the followin
 
 For completeness, the coefficient is computed as
 
-$$c = \frac{1}{6}\left(\langle p, \mathbf C(q,q,q)\rangle + 3\langle p, \mathbf B(q, H_2)\rangle\right)$$
+$$c = \frac{1}{6}\left(\langle p, \mathbf F_{30}(q,q,q)\rangle + 3\langle p, \mathbf F_{20}(q, H_2)\rangle\right)$$
 
-where $\mathbf B$, $\mathbf C$ are the second and third derivatives of $\mathbf F$ at $(x_0,p_0)$ and $H_2$ solves the bordered system $\mathbf L H_2 = \langle p, \mathbf B(q,q)\rangle\, q - \mathbf B(q,q)$ with $\langle p, H_2\rangle = 0$.
+where $\mathbf F_{20}$, $\mathbf F_{30}$ are the second and third derivatives of $\mathbf F$ at $(x_0,p_0)$ and $H_2$ solves the bordered system $\mathbf L H_2 = \langle p, \mathbf F_{20}(q,q)\rangle\, q - \mathbf F_{20}(q,q)$ with $\langle p, H_2\rangle = 0$.
 
 ## References
 

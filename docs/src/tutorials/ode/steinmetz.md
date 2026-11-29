@@ -86,9 +86,9 @@ plot(sol_ode)
 We generate a shooting problem from the computed trajectories and continue the periodic orbits as function of $k_8$
 
 ```@example STEINMETZ
-probsh, cish = BK.generate_ci_problem( BK.Shooting(M = 15; jacobian = BK.AutoDiffDenseAnalytical() ), deepcopy(bifprob), prob_de, sol_ode, 16.; reltol = 1e-10, abstol = 1e-12, parallel = true)
+probsh, cish = BK.generate_ci_problem( BK.Shooting(M = 10; jacobian = BK.AutoDiffDense(), parallel = true), deepcopy(bifprob), prob_de, sol_ode, 16.; reltol = 1e-10, abstol = 1e-12)
 
-opts_po_cont = BK.ContinuationPar(p_min = 0., p_max = 20.0, ds = 0.002, n_inversion = 6, nev = 4, max_steps = 40, tol_stability = 1e-3, newton_options = BK.NewtonPar(max_iterations = 10))
+opts_po_cont = BK.ContinuationPar(p_min = 0., p_max = 20.0, n_inversion = 6, nev = 4, max_steps = 40, tol_stability = 1e-3, newton_options = BK.NewtonPar(max_iterations = 10))
 br_sh = BK.continuation(deepcopy(probsh), cish, BK.PALC(tangent = BK.Bordered()), opts_po_cont;
 	# verbosity = 3, plot = true,
 	callback_newton = BK.cbMaxNorm(10),
@@ -100,12 +100,12 @@ scene = plot(br_sh)
 ### Curve of Fold points of periodic orbits
 
 ```@example STEINMETZ
-opts_posh_fold = BK.ContinuationPar(br_sh.contparams, detect_bifurcation = 3, max_steps = 35, p_max = 1.9, plot_every_step = 10, dsmax = 4e-2, ds = 1e-2)
+opts_posh_fold = BK.ContinuationPar(br_sh.contparams, detect_bifurcation = 0, max_steps = 35, p_max = 1.9, dsmax = 5e-2)
 @reset opts_posh_fold.newton_options.tol = 1e-12
 fold_po_sh = BK.continuation(deepcopy(br_sh), 2, (@optic _.k7), opts_posh_fold;
 		# verbosity = 2, plot = true,
 		alg = BK.PALC(),
-		detect_codim2_bifurcation = 0,
+		detect_codim2_bifurcation = 2,
 		start_with_eigen = false,
 		usehessian = true,
 		jacobian_ma = BK.MinAug(),
@@ -120,13 +120,12 @@ plot(fold_po_sh)
 
 ### Curve of NS points of periodic orbits
 ```@example STEINMETZ
-opts_posh_ns = BK.ContinuationPar(br_sh.contparams, detect_bifurcation = 0, max_steps = 35, p_max = 1.9, plot_every_step = 10, dsmax = 5e-2, ds = 1e-2)
+opts_posh_ns = BK.ContinuationPar(br_sh.contparams, detect_bifurcation = 0, max_steps = 35, p_max = 1.9, dsmax = 5e-2)
 @reset opts_posh_ns.newton_options.tol = 1e-11
 ns_po_sh = BK.continuation(deepcopy(br_sh), 1, (@optic _.k7), opts_posh_ns;
-		# verbosity = 2,
-		# plot = true,
+		# verbosity = 2, plot = true,
 		detect_codim2_bifurcation = 2,
-		# update_minaug_every_step = 1,
+		start_with_eigen = false,
 		jacobian_ma = BK.MinAug(),
 		normC = norminf,
 		callback_newton = BK.cbMaxNorm(1e0),
@@ -152,7 +151,7 @@ probcoll, cicoll = BK.generate_ci_problem( BK.Collocation(50, 4),
 	16.)
 
 opts_po_cont = BK.ContinuationPar(p_min = 0., p_max = 2.0, 
-	ds = 0.002, dsmax = 0.05, 
+	dsmax = 0.05, 
 	n_inversion = 6,
 	nev = 4,
 	max_steps = 50, 
@@ -170,15 +169,15 @@ scene = plot(br_coll)
 ### Curve of Fold points of periodic orbits
 
 ```@example STEINMETZ
-opts_pocl_fold = BK.ContinuationPar(br_coll.contparams, detect_bifurcation = 0, plot_every_step = 10, dsmax = 4e-2, max_steps = 100, ds = 0.01)
+opts_pocl_fold = BK.ContinuationPar(br_coll.contparams, detect_bifurcation = 0, dsmax = 4e-2, max_steps = 100)
 @reset opts_pocl_fold.newton_options.tol = 1e-11
 fold_po_cl = BK.continuation(deepcopy(br_coll), 2, (@optic _.k7), opts_pocl_fold;
         # verbosity = 3, # plot = true,
         detect_codim2_bifurcation = 2,
+        start_with_eigen = false,
         usehessian = true,
-        jacobian_ma = BK.MinAug(),
+        jacobian_ma = BK.MinAugMatrixBased(),
         normC = norminf,
-        callback_newton = BK.cbMaxNorm(1e1),
         )
 
 plot(fold_po_cl, branchlabel = "Fold-PO")
@@ -187,13 +186,13 @@ plot(fold_po_cl, branchlabel = "Fold-PO")
 ### Curve of NS points of periodic orbits
 
 ```@example STEINMETZ
-opts_pocl_ns = BK.ContinuationPar(br_coll.contparams, detect_bifurcation = 1, dsmax = 4e-2, max_steps = 40)
+opts_pocl_ns = BK.ContinuationPar(br_coll.contparams, detect_bifurcation = 0, dsmax = 4e-2, max_steps = 40)
 ns_po_cl = BK.continuation(deepcopy(br_coll), 1, (@optic _.k7), opts_pocl_ns;
         # verbosity = 3,  plot = true,
         detect_codim2_bifurcation = 2,
         jacobian_ma = BK.MinAugMatrixBased(),
+        start_with_eigen = false,
         normC = norminf,
-        callback_newton = BK.cbMaxNorm(1e1),
         )
 ```
 

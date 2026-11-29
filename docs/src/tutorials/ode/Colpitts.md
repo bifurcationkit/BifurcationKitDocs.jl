@@ -122,7 +122,7 @@ opts_po_cont = BK.ContinuationPar(dsmin = 0.0001, dsmax = 0.005, ds= -0.003, p_m
 br_po = BK.continuation(br, 1, opts_po_cont, 
     BK.Trapeze(M = 200, jacobian = BK.Dense(), massmatrix = Be),
     δp = -0.001, 
-    start_with_eigen = Val(false),
+    normal_form_kwargs = (;start_with_eigen = Val(false)),
     record_from_solution = recordPO,
     plot_solution = PlotPO,
 	callback_newton = BK.cbMaxNorm(1),
@@ -155,7 +155,7 @@ opts_po_cont = BK.ContinuationPar(dsmin = 0.0001, dsmax = 0.005, ds= -0.001, p_m
 br_po_sh = BK.continuation(br, 1, opts_po_cont,
     BK.Shooting(10, probFreez_ode, ODE.Rodas5P(); reltol = 1e-9, abstol = 1e-11, parallel = true);
     δp = -0.001,
-    start_with_eigen = Val(false),
+    normal_form_kwargs = (;start_with_eigen = Val(false)),
     record_from_solution = recordPO,
     plot_solution = PlotPO,
     # the newton callback is used to reject residual > 1
