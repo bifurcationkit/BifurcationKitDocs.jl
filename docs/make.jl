@@ -94,7 +94,9 @@ makedocs(
 	        "Normal form (equilibria)" => [
 	                    "Simple branch point" => "simplebp.md",
 	                    "Non-simple branch point" => "nonsimplebp.md",
-	                    "Simple Hopf" => "simplehopf.md",
+	                    "Simple Hopf" => "simplehopf.md"
+	                    ],
+	        "Normal form (codim2 eq)" => [
 	                    "Cusp" => "cusp.md",
 	                    "Bogdanov-Takens" => "bt.md",
 	                    "Bautin" => "bautin.md",
@@ -105,7 +107,19 @@ makedocs(
 	                    "Simple branch point" => "bppo.md",
 	                    "Period-doubling" => "pd.md",
 	                    "Neimark-Sacker" => "ns.md",
-	                                ],
+	          ],
+	        "Normal form (codim2 po)" => [
+	                    "Strong resonance 1:1 (R1)" => "R1.md",
+	                    "Strong resonance 1:2 (R2)" => "R2.md",
+	                    "Strong resonance 1:3 (R3)" => "R3.md",
+	                    "Strong resonance 1:4 (R4)" => "R4.md",
+	                    "Generalized period-doubling (GPD)" => "GPD.md",
+	                    "Fold-Neimark-Sacker (FoldNS)" => "FoldNS.md",
+	                    "Fold-Flip (FoldFlip)" => "FoldFlip.md",
+	                    "Double Neimark-Sacker (NS-NS)" => "NSNS.md",
+	                    "Chenciner (CH)" => "Chenciner.md",
+	                    "Period-Doubling / Neimark-Sacker (PD-NS)" => "PDNS.md",
+	                    ],
 	        "Branch switching" => [
 	                    "Introduction" => "intro-abs.md",
 	                    "From equilibria to equilibria" => "abs-from-eq.md",

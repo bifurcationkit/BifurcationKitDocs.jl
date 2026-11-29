@@ -177,7 +177,7 @@ The sparse jacobian is computed in place, limiting memory allocations, with an a
 When the jacobian is dense and dimension is small ~O(10), you should use condensation of parameters `COPBLS` for performance.
 
 1. `DefaultLS()` can be used for most jacobians
-2. `COPLS()` or `COPBLS()` which is the method of **condensation of parameters** (COP) implemented in Auto-07p [^Govaerts]. For this to be most efficient, the vector field must be written in non-allocating form. In this case, this is almost 10x faster than using `DefaultLS()` for low dimensional ODEs (say dim = O(10)). The performances are closing on to that of Auto-07p.
+2. `COPLS()` or `COPBLS()` which is the method of **condensation of parameters** (COP) implemented in Auto-07p [^Govaerts]. For this to be most efficient, the vector field must be written in non-allocating form. In this case, this is almost 10x faster than using `DefaultLS()` for low dimensional ODEs (say dim = O(10)). The performances are closing on to that of Auto-07p. This is optimized for the ODE case.
 3. You can use bordered linear solvers in large dimensions to take advantage of the specific shape of the jacobian. See also Trapezoid method for additional information.
 
 
@@ -186,7 +186,7 @@ When the jacobian is dense and dimension is small ~O(10), you should use condens
 We provide three methods to compute the Floquet coefficients.
 
 1. The algorithm (Default) `FloquetColl` is based on the method of condensation of parameters (COP) described in [^Doedel]. It is the fastest method. It can also be used for sparse jacobians.
-2. The algorithm `FloquetCollGEV` is a simplified version of the procedure described in [^Fairgrieve]. It boils down to solving a large generalized eigenvalue problem. There is clearly room for improvements here but this can be used to check the results of the previous method. 
+2. The algorithm `FloquetCollGEV` is a simplified version of the procedure described in [^Fairgrieve]. It boils down to solving a large generalized eigenvalue problem. There is clearly room for improvements here but this can be used to check the results of the previous method.  Note that you can select the eigensolver so that the GEV problem is solved efficiently, like using SI coupled with an iterative method.
 
 These methods allow to detect bifurcations of periodic orbits. It seems to work reasonably well for the tutorials considered here. However they may be imprecise[^Lust].
 

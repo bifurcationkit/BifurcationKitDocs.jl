@@ -114,6 +114,17 @@ H_{0,0}^1 & H_{0,1}^1 & H_{1,0}^1 & & & & \\
 I & & & & & & e^{i\omega}I
 \end{array}\right)$$
 
+## See also
+
+- [Strong resonance 1:1 point (R1)](@ref)
+- [Strong resonance 1:2 point (R2)](@ref)
+- [Strong resonance 1:3 point (R3)](@ref)
+- [Strong resonance 1:4 point (R4)](@ref)
+- [Fold-Neimark-Sacker point (FoldNS)](@ref)
+- [Double Neimark-Sacker point (NS-NS)](@ref)
+- [Chenciner point (CH)](@ref)
+- [Period-Doubling / Neimark-Sacker point (PD-NS)](@ref)
+
 ## References
 
 [^Govaerts]:> Govaerts, Willy J. F. Numerical Methods for Bifurcations of Dynamical Equilibria. Philadelphia, Pa: Society for Industrial and Applied Mathematics, 2000.

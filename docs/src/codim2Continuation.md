@@ -116,7 +116,7 @@ and — for DAE problems only — `M` = `getmassmatrix`, `Mᵗ` = `getmassmatrix
 (otherwise the mass matrix is `M = Iₙ`).
 
 | `jacobian_ma` | Fold | Hopf | Comments |
-|---|---|---|
+|---|---|---|---|
 | `AutoDiff()` | `F`, `J`, `Jᵗ` | `F`, `J` | default |
 | `FiniteDifferences()` | `F`, `J`, `Jᵗ` | `F`, `J` | not precise |
 | `FiniteDifferencesMF()` | `F`, `J`, `Jᵗ` | `F`, `J` | not precise |
