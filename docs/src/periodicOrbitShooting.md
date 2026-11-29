@@ -15,7 +15,7 @@ and we write $\phi^t(x_0)$ the associated flow (or semigroup of solutions).
 
 !!! tip "Tip about convenience functions"
     For convenience, we provide the following helper functions:
-    - `get_periodic_orbit(prob, sol, par)` recomputes the periodic orbit from a shooting solution `sol` and returns it as a `BVPSolution`, which can then be plotted or post-processed;
+    - `get_periodic_orbit(prob, sol, par)` recomputes the periodic orbit from a shooting solution `sol` and returns it as a `BVPSolution`, which can then be plotted or post-processed. In continuation callbacks, use `get_periodic_orbit(iter, state)` (and `getperiod(iter, state)`);
     - `plot_periodic_shooting` plots a shooting solution (only available with the **Plots** backend);
     - during continuation, the default `record_from_solution` of a shooting problem records the maximum, the minimum, the amplitude and the period of the orbit.
     See the tutorials for examples of use.
@@ -164,7 +164,7 @@ newton(prob::BifurcationKit.AbstractShootingDiscretization,
 
 Have a look at the [Continuation of periodic orbits (Standard Shooting)](@ref) example for the Brusselator.
 
-In order to plot the orbit during continuation, one has to provide a `plot_solution` function (or rely on the default one) which recomputes the orbit from the current guess; this is simplified by the function `get_periodic_orbit` which returns the periodic orbit to be plotted. We refer to [Period doubling in Lur'e problem](@ref pdlure) for an example of use.
+In order to plot the orbit during continuation, one has to provide a `plot_solution` function (or rely on the default one) which recomputes the orbit from the current guess; this is simplified by the function `get_periodic_orbit`. In a continuation callback, call `get_periodic_orbit(iter, state)` (and `getperiod(iter, state)` for the period). We refer to [Period doubling in Lur'e problem](@ref pdlure) for an example of use.
 
 The docs for this specific `continuation` are located at [`continuation`](@ref).
 

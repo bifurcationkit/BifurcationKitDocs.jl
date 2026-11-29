@@ -82,14 +82,14 @@ We compute the branch of periodic orbits from the last Hopf bifurcation point (o
 # one function to record information and one
 # function for plotting
 @views function record_from_solution(x, p; iter, state, k...)
-	xtt = BK.get_periodic_orbit(p.prob, x, BK.getparams(iter, state))
+	xtt = BK.get_periodic_orbit(iter, state)
 	return (max = maximum(xtt[1,:]),
 			min = minimum(xtt[1,:]),
-			period = BK.getperiod(p.prob, x, BK.getparams(iter, state)))
+			period = BK.getperiod(iter, state))
 end
 
 @views function plot_solution(x, p; iter, state, k...)
-	xtt = BK.get_periodic_orbit(p.prob, x, BK.getparams(iter, state))
+	xtt = BK.get_periodic_orbit(iter, state)
 	arg = (marker = :d, markersize = 1)
 	plot!(xtt.t, xtt[1,:]; label = "E", arg..., k...)
 	plot!(xtt.t, xtt[2,:]; label = "x", arg..., k...)

@@ -101,13 +101,13 @@ scene = plot(br_hopf)
 
 ```@example TUTDAE1
 function recordPO(u, p; iter, state, k...)
-    outt = BK.get_periodic_orbit(p.prob, u, BK.getparams(iter, state))
+    outt = BK.get_periodic_orbit(iter, state)
     m = maximum(outt[1,:])
-    return (s = m, period = BK.getperiod(p.prob, u, BK.getparams(iter, state)))
+    return (s = m, period = BK.getperiod(iter, state))
 end
 
 function PlotPO(x, p; iter, state, k...)
-    outt = BK.get_periodic_orbit(p.prob, x, BK.getparams(iter, state))
+    outt = BK.get_periodic_orbit(iter, state)
     plot!(outt.t, outt[2, :], subplot = 3)
     plot!(br, vars = (:param, :x1), subplot = 1)
 end

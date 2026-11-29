@@ -26,11 +26,11 @@ The continuation of Fold bifurcation points is based on a **Minimally Augmented*
 
 ### Detection of codim 2 bifurcation points
 
-You can detect the following codim 2 bifurcation points by using the keyword argument `detect_codim2_bifurcation` in the method `continuation` 
+You can detect the following codim 2 bifurcation points by using the keyword argument `detect_codim2_bifurcation>0` in the method `continuation` 
 
 - the detection of Cusp (Cusp) is performed by the detection of Fold bifurcation points along the curve of Folds by monitoring the parameter component of the tangent.
-- the detection of the R1 bifurcation point is performed using the test function $\psi_{R1}(p) = 1+\cos\omega$. 
-- the detection the above bifurcation points is done by monitoring the number of eigenvalues $\lambda$ such that $\Re\lambda > \min\limits_{\nu\in\Sigma(dF)}|\Re\nu|$ and $\Im\lambda > \epsilon$ where $\epsilon$ is the Newton tolerance.
+- the detection of the R1 bifurcation point is performed using the test function[^Govaerts][^Meijer] $\psi_{R1}(p) = \langle\phi, v\rangle$.
+- the detection the FoldNS/FoldFlip bifurcation points is done by monitoring the number of eigenvalues $\lambda$ such that $\Re\lambda > \min\limits_{\nu\in\Sigma(dF)}|\Re\nu|$ and $\Im\lambda > \epsilon$ where $\epsilon$ is the Newton tolerance. Activated by passing `detect_codim2_bifurcation>0` and `detect_bifurcation >0` to trigger the computation of the Floquet exponents.
 
 ## Setting the jacobian
 
@@ -57,4 +57,6 @@ where `br` is a branch of periodic orbits and the options are as above except th
 
 ## References
 
-[^Govaerts]: > Govaerts, Willy J. F. Numerical Methods for Bifurcations of Dynamical Equilibria. Philadelphia, Pa: Society for Industrial and Applied Mathematics, 2000.
+[^Govaerts]:> MATCONT: Continuation toolbox for ODEs in Matlab, Govaerts, W and Kuznetsov, Yu A and Meijer, H G E and Al-Hdaibat, B and De Witte, V and Dhooge, A and Mestrom, W and Neirynck, N and Riet, A M and Sautois, B, 2019
+
+[^Meijer]:> Numerical Bifurcation Analysis, Meijer,Dercole,Oldeman

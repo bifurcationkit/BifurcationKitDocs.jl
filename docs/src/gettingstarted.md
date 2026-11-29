@@ -266,14 +266,14 @@ scene = title!("") #hide
 
 Note that the bottom panel is a plot of the eigenvalues of the jacobian in the complex plane at the current continuation step.
 
-In order to plot the periodic solution during continuation, you need to supply a `periodic_solution` to `continuation`. This is not done by default because in some cases, obtaining the solution is costly (*e.g.* for Shooting methods). Based on the previous paragraph, it is straightforward to implement this plotting function:
+In order to plot the periodic solution during continuation, you need to supply a `periodic_solution` to `continuation`. This is not done by default because in some cases, obtaining the solution is costly (*e.g.* for Shooting methods). Based on the previous paragraph, it is straightforward to implement this plotting function using `get_periodic_orbit(iter, state)`:
 
 ```@example GETSTARTED3
 function plotPO(x, par; iter, state, k...)
     # par is a Named tuple which contains 
     # the problem for computing periodic orbits
     # and the value of the parameter at the current step
-    sol = get_periodic_orbit(BK.getprob(iter), x, BK.getparams(iter, state))
+    sol = get_periodic_orbit(iter, state)
     plot!(sol.t, sol.u'; xlabel = "time", label="", k...)
 end
 

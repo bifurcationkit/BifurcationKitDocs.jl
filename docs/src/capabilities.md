@@ -35,18 +35,18 @@ Depth = 3
 
 |Features|Matrix Free|Custom state| [Tutorial](@ref Tutorials) | GPU |
 |---|---|---|---|---|
-| (Deflated) Krylov-Newton| Yes| Yes| [Deflated problems](@ref)| Yes|
-| Continuation PALC (Natural, Secant, Tangent, Polynomial) | Yes| Yes |All  | Yes |
-| Deflated Continuation | Yes| Yes| [Deflated continuation in the Carrier problem](@ref carrier)|Yes  |
-| Bifurcation / Fold / Hopf point detection | Yes| Yes| All | Yes |
-| Fold Point continuation | Yes| Yes| [Temperature model (codim 2)](@ref temperature), [2d Ginzburg-Landau equation (finite differences, codim 2, Hopf aBS)](@ref cgl), [Extended Lorenz-84 model (codim 2 + BT/ZH aBS)](@ref lorenz) | Yes |
-| Hopf Point continuation | Yes| `AbstractArray` | [Extended Lorenz-84 model (codim 2 + BT/ZH aBS)](@ref lorenz) ||
-| Branch point / Fold / Hopf normal form | Yes| Yes| [1d Brusselator (automatic)](@ref brusauto) | |
-| Branch switching at Branch points | Yes| `AbstractArray` | [From simple branch point to equilibria](@ref abs-simple-eq) | Yes |
-| **Automatic bifurcation diagram computation of equilibria** | Yes| `AbstractArray` |  [pp2 example from AUTO07p (aBD + Hopf aBS)](@ref pp2) | |
-| Bogdanov-Takens / Bautin / Cusp / Zero-Hopf / Hopf-Hopf point detection | Yes| Yes | [Extended Lorenz-84 model (codim 2 + BT/ZH aBS)](@ref lorenz) | |
-| Bogdanov-Takens / Bautin / Cusp normal forms | Yes| `AbstractArray`| [Extended Lorenz-84 model (codim 2 + BT/ZH aBS)](@ref lorenz)| Yes |
-| Branching from Bogdanov-Takens / Zero-Hopf / Hopf-Hopf to Fold / Hopf curve | Yes | `AbstractArray` | [Extended Lorenz-84 model (codim 2 + BT/ZH aBS)](@ref lorenz)|  |
+| (Deflated) Krylov-Newton| ✅| ✅| [Deflated problems](@ref)| ✅|
+| Continuation PALC (Natural, Secant, Tangent, Polynomial) | ✅| ✅ |All  | ✅ |
+| Deflated Continuation | ✅| ✅| [Deflated continuation in the Carrier problem](@ref carrier)|✅  |
+| Bifurcation / Fold / Hopf point detection | ✅| ✅| All | ✅ |
+| Fold Point continuation | ✅| ✅| [Temperature model (codim 2)](@ref temperature), [2d Ginzburg-Landau equation (finite differences, codim 2, Hopf aBS)](@ref cgl), [Extended Lorenz-84 model (codim 2 + BT/ZH aBS)](@ref lorenz) | ✅ |
+| Hopf Point continuation | ✅| `AbstractArray` | [Extended Lorenz-84 model (codim 2 + BT/ZH aBS)](@ref lorenz) ||
+| Branch point / Fold / Hopf normal form | ✅| ✅| [1d Brusselator (automatic)](@ref brusauto) | |
+| Branch switching at Branch points | ✅| `AbstractArray` | [From simple branch point to equilibria](@ref abs-simple-eq) | ✅ |
+| **Automatic bifurcation diagram computation of equilibria** | ✅| `AbstractArray` |  [pp2 example from AUTO07p (aBD + Hopf aBS)](@ref pp2) | |
+| Bogdanov-Takens / Bautin / Cusp / Zero-Hopf / Hopf-Hopf point detection | ✅| ✅ | [Extended Lorenz-84 model (codim 2 + BT/ZH aBS)](@ref lorenz) | |
+| Bogdanov-Takens / Bautin / Cusp normal forms | ✅| `AbstractArray`| [Extended Lorenz-84 model (codim 2 + BT/ZH aBS)](@ref lorenz)| ✅ |
+| Branching from Bogdanov-Takens / Zero-Hopf / Hopf-Hopf to Fold / Hopf curve | ✅ | `AbstractArray` | [Extended Lorenz-84 model (codim 2 + BT/ZH aBS)](@ref lorenz)|  |
 
 
 ## Capabilities related to Periodic orbits (PO)
@@ -68,14 +68,14 @@ Depth = 3
 |Features|Method|Matrix Free|Custom state| [Tutorial](@ref Tutorials) | GPU |
 |---|---|---|---|---|---|
 | Branch switching at Hopf points |SS/PS/OC/T| See each|  | [Neural mass equation (Hopf aBS)](@ref nmepo) | |
-| Newton / continuation | T | Yes| `AbstractVector` | [1d Brusselator (automatic)](@ref brusauto), [2d Ginzburg-Landau equation (finite differences, codim 2, Hopf aBS)](@ref cgl) | Yes|
+| Newton / continuation | T | ✅| `AbstractVector` | [1d Brusselator (automatic)](@ref brusauto), [2d Ginzburg-Landau equation (finite differences, codim 2, Hopf aBS)](@ref cgl) | ✅|
 | Newton / continuation |OC| | `AbstractVector` | [Neural mass equation (Hopf aBS)](@ref nmepo) | |
-| Newton / continuation |SS| Yes| `AbstractArray` |  [Period doubling in Lur'e problem (PD aBS)](@ref pdlure) | Yes|
-| Newton / continuation |PS| Yes| `AbstractArray` |  [1d Brusselator (automatic)](@ref brusauto) | Yes|
+| Newton / continuation |SS| ✅| `AbstractArray` |  [Period doubling in Lur'e problem (PD aBS)](@ref pdlure) | ✅|
+| Newton / continuation |PS| ✅| `AbstractArray` |  [1d Brusselator (automatic)](@ref brusauto) | ✅|
 | Fold, Neimark-Sacker, Period doubling detection |SS/PS/OC/T| See each| `AbstractVector` | [1d Brusselator (automatic)](@ref brusauto)  | |
 | Branch switching at Branch point |SS/PS/OC/T| See each|  | [Period doubling in Lur'e problem (PD aBS)](@ref pdlure) | |
 | Branch switching at PD point |SS/PS/OC/T| See each|  | [Period doubling in Lur'e problem (PD aBS)](@ref pdlure) | |
-| Continuation of Fold points |SS/PS/OC/T| See each| `AbstractVector` |[Periodic predator-prey model](@ref predator-prey-po) [2d Ginzburg-Landau equation (finite differences, codim 2, Hopf aBS)](@ref cgl) | Yes |
+| Continuation of Fold points |SS/PS/OC/T| See each| `AbstractVector` |[Periodic predator-prey model](@ref predator-prey-po) [2d Ginzburg-Landau equation (finite differences, codim 2, Hopf aBS)](@ref cgl) | ✅ |
 | Continuation of Period-doubling points |SS/OC| | `AbstractVector` |  [Periodic predator-prey model](@ref predator-prey-po) | |
 | Continuation of Neimark-Sacker points |SS/OC| | `AbstractVector` | [Steinmetz-Larter model](@ref steinmetz) | |
 | detection of codim 2 bifurcations of periodic orbits |SS/OC| | `AbstractVector` | [Steinmetz-Larter model](@ref steinmetz) | |

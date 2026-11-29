@@ -1,5 +1,16 @@
 # Tutorials
 
+```@raw html
+<style>
+#documenter-page strong,
+#documenter-page b {
+    font-family: "Lato", "Lato Medium", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+    font-weight: 700;
+    color: #d72638;
+}
+</style>
+```
+
 ```@contents
 Pages = ["tutorials.md"]
 Depth = 3
@@ -14,10 +25,9 @@ The tutorials are rated by the following scale of difficulty
 
 There are three levels of automatization of the computation in these tutorials:
 
-1. fully **automatic bifurcation diagram** (**aBD**) computation (only for equilibria): one uses `bifurcationdiagram` and let it compute the diagram fully automatically. Another possibility is to use **deflated continuation**.
+1. fully **automatic bifurcation diagram** (**aBD**) computation (for equilibria and periodic-orbits): one uses `bifurcationdiagram` and let it compute the diagram fully automatically. Another possibility is to use **deflated continuation**.
 2. semi-automatic bifurcation diagram computation: one uses **automatic branch switching** (**aBS**) to compute branches at specified bifurcation points
 3. manual bifurcation diagram computation: one does not use automatic branch switching. This has only educational purposes or for complex problems where aBS fails.
-
 
 ## 1. ODE examples
 
@@ -46,27 +56,27 @@ Pages = ["ode/tutorialsODE.md"]
 Depth = 1
 ```
 
-The next tutorial shows aBS from **period-doubling or branch** bifurcations of periodic orbits. It also shows how to compute **automatic bifurcation diagrams** involving periodic orbits.
+The next tutorial shows aBS from *period-doubling or branch bifurcations* of periodic orbits. It also shows how to compute **automatic bifurcation diagrams of periodic orbits**.
 ```@contents
 Pages = ["ode/tutorialsODE-PD.md"]
 Depth = 1
 ```
 
-The next tutorial shows how to refine a periodic orbit guess obtained from numerical simulation. It also shows how to perform **continuation of PD/NS** points using Shooting or Collocation. 
+The next tutorial shows how to refine a periodic orbit guess obtained from numerical simulation. It also shows how to perform *continuation of PD/NS* points using Shooting or Collocation. 
 
 ```@contents
 Pages = ["ode/tutorialsCodim2PO.md"]
 Depth = 1
 ```
 
-In the next tutorial, we showcase the detection of **Chenciner** bifurcations. This is a relatively advanced tutorial, so we don't give much explanations. The reader should get first familiar with the above simpler examples.
+In the next tutorial, we showcase the detection of *Chenciner* bifurcations. This is a relatively advanced tutorial, so we don't give much explanations. The reader should get first familiar with the above simpler examples.
 
 ```@contents
 Pages = ["ode/steinmetz.md",]
 Depth = 1
 ```
 
-In the next tutorial, we showcase aBS from **Bautin / HH** to curve of Fold/NS of periodic orbits.
+In the next tutorial, we showcase **aBS** from *Bautin / HH* to curve of Fold/NS of periodic orbits.
 
 ```@contents
 Pages = ["ode/lorenz84-PO.md",]

@@ -47,17 +47,17 @@ bifprob = BK.ODEBifProblem(SL!, z0, par_sl, (@optic _.k8);)
 
 # record variables for plotting
 function recordFromSolution(x, p; iter, state, k...)
-	xtt = BK.get_periodic_orbit(p.prob, x, BK.getparams(iter, state))
+	xtt = BK.get_periodic_orbit(iter, state)
 	mi, ma = @views extrema(xtt[1, :])
 	return (max = ma,
 			min = mi,
 			amplitude = ma - mi,
-			period = BK.getperiod(p.prob, x, BK.getparams(iter, state)))
+			period = BK.getperiod(iter, state))
 end
 
 # plotting function
 function plotSolution(x, p; iter, state, k...)
-	xtt = BK.get_periodic_orbit(p.prob, x, BK.getparams(iter, state))
+	xtt = BK.get_periodic_orbit(iter, state)
 	plot!(xtt.t, xtt.u[1:4,:]'; label = "", k...)
 end
 

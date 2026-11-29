@@ -49,10 +49,22 @@ We regroup here some important notes which are valid for all methods above.
 
 ### 1. Accessing the periodic orbit
 
-In `record_from_solution`, `plot_solution` or after the computation of a branch of periodic orbits, how do I obtain the periodic orbit, for plotting purposes for example? If `x` is the solution from `newton` for the parameter `p`, you can obtain the periodic orbit as follows
+In `record_from_solution`, `plot_solution` or after the computation of a branch of periodic orbits, how do I obtain the periodic orbit, for plotting purposes for example? In a continuation callback, use
 
+```julia
+xtt = get_periodic_orbit(iter, state)
 ```
-xtt = get_periodic_orbit(x, p)
+
+For a solved branch at index `ind`, use
+
+```julia
+xtt = get_periodic_orbit(br, ind)
+```
+
+and for a solution `sol` returned by `newton` with parameters `par`, use
+
+```julia
+xtt = get_periodic_orbit(prob, sol, par)
 ```
 
 where `xtt.t` contains the time mesh and `xtt[:,:]` contains the different components. Note that for Trapezoid and collocation methods, calling `get_periodic_orbit` is essentially free as it is a reshape of `x`. However, in the case of Shooting methods, this requires recomputing the periodic orbit which can be costly for large scale problems.
@@ -68,14 +80,14 @@ If you pass a `finalise_solution` function to [`continuation`](@ref), the follow
 You can pass your own function to [`continuation`](@ref). In the particular case of periodic orbits, the method is called like `record_from_solution(x, p; iter, state, k...)` where `p` the current parameter value. You can then obtain the current periodic orbit using (see above)
 
 ```julia
-xtt = get_periodic_orbit(BK.getprob(iter), x, BK.getparams(iter, state))
+xtt = get_periodic_orbit(iter, state)
 ```
 
-where we used `getparams(iter, state)` to get the parameters at the current continuation step, which is more robust than `p` as the latter may not contain the full parameters during codim 2 continuation for example. 
+which internally uses `getparams(iter, state)` to get the parameters at the current continuation step, more robust than `p` as the latter may not contain the full parameters during codim 2 continuation for example. The period can be obtained similarly with `getperiod(iter, state)`.
 
 ### 4. Plot solution
 
-Similarly to `record_from_solution`, the method is called like `plot_solution(x, p; iter, state, k...)`. To get the periodic orbit (and the current parameters), one can use `get_periodic_orbit(BK.getprob(iter), x, BK.getparams(iter, state))`.
+Similarly to `record_from_solution`, the method is called like `plot_solution(x, p; iter, state, k...)`. To get the periodic orbit (and the current parameters), one can use `get_periodic_orbit(iter, state)` (and `getperiod(iter, state)` for the period).
 
 ### 5. Most precise method for Floquet coefficients
 The state of the art method is based on a Periodic Schur decomposition. It is available through the package [PeriodicSchurBifurcationKit.jl](https://github.com/bifurcationkit/PeriodicSchurBifurcationKit.jl). For more information, have a look at `FloquetPQZ`.

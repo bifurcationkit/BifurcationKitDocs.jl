@@ -121,8 +121,8 @@ br_po_sh = @time continuation(br, 1, opts_po_cont, probSh;
 	verbosity = 3, plot = true,
 	linear_algo = MatrixFreeBLS(@set ls.N = probSh.M*n+2),
 	plot_solution = (x, p; k...) -> BK.plot_periodic_shooting!(x[1:end-1], 1; k...),
-	record_from_solution = (x,p;k...) -> begin
-			sol = get_periodic_orbit(probSh, x, p.p)
+	record_from_solution = (x,p;iter,state,k...) -> begin
+			sol = get_periodic_orbit(iter, state)
 			mn, mx = extrema([norminf(sol[:,i]) for i in axes(sol[:,:],2)])
 			return (max = mx, min = mn, period = x[end])
 	end,
@@ -147,8 +147,8 @@ br_po_sh_pd = @time continuation(deepcopy(br_po_sh), 1,
   verbosity = 2, plot = true,
   linear_algo = MatrixFreeBLS(@set ls.N = probSh.M*n+2),
   plot_solution = (x, p; kwargs...) -> (BK.plot_periodic_shooting!(x[1:end-1], 1; kwargs...); plot!(br_po_sh; subplot=1, legend=false)),
-  record_from_solution = (x,p;k...) -> begin
-			sol = get_periodic_orbit(p.prob, x, p.p)
+  record_from_solution = (x,p;iter,state,k...) -> begin
+			sol = get_periodic_orbit(iter, state)
 			mn, mx = extrema([norminf(sol[:,i]) for i in axes(sol[:,:],2)])
 			return (max = mx, min = mn, period = x[end])
   end,

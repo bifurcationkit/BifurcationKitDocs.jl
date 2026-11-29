@@ -40,7 +40,8 @@ par_pop = ( K = 1., r = 6.28, a = 12.56, b0 = 0.25, e = 1., d = 6.28, ϵ = 0.2, 
 
 z0 = [0.1,0.1,1,0]
 
-prob_bif = BK.ODEBifProblem(Pop!, z0, par_pop, (@optic _.b0); R01 = BK.FiniteDifferences(),
+prob_bif = BK.ODEBifProblem(Pop!, z0, par_pop, (@optic _.b0); 
+	R01 = BK.FiniteDifferences(), #∂ₚPop
 	record_from_solution = (x, p; k...) -> (x = x[1], y = x[2], u = x[3]))
 
 opts_br = BK.ContinuationPar(p_min = 0., p_max = 20.0, ds = 0.002, dsmax = 0.01, n_inversion = 6, nev = 4)
@@ -67,14 +68,14 @@ We start with two helper functions that record and plot the periodic orbits. The
 
 ```@example TUTPPREY
 function record_from_solution(x, p; iter, state, k...)
-	xtt = BK.get_periodic_orbit(p.prob, x, BK.getparams(iter, state))
+	xtt = BK.get_periodic_orbit(iter, state)
 	return (max = maximum(xtt[1,:]),
 			min = minimum(xtt[1,:]),
-			period = BK.getperiod(p.prob, x, BK.getparams(iter, state)))
+			period = BK.getperiod(iter, state))
 end
 
 function plot_solution(x, p; iter, state, k...)
-    xtt = BK.get_periodic_orbit(p.prob, x, BK.getparams(iter, state))
+    xtt = BK.get_periodic_orbit(iter, state)
     plot!(xtt.t, xtt[1,:]; label = "x", k...)
     plot!(xtt.t, xtt[2,:]; label = "y", k...)
     # plot!(br; subplot = 1, putspecialptlegend = false)

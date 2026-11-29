@@ -5,7 +5,7 @@ Pages = ["tutorialsODE-PD.md"]
 Depth = 3
 ```
 
-We consider the following three-dimensional vector field
+We consider the following three-dimensional vector field [^Freire]
 
 $$\left\{\begin{aligned}
 r\dot{x} &= {-(\beta+\nu)x + \beta y - a_3 x^3 + b_3(y-x)^3},\\
@@ -54,18 +54,14 @@ We detect a Hopf bifurcation (index 1) from which we shall compute a branch of p
 
 ```@example TUTFREIRE
 function recordPO(x, p; iter, state, k...)
-	probpo = BK.getprob(iter)
-	par = BK.getparams(iter, state)
-	xtt = BK.get_periodic_orbit(probpo, x, par)
+	xtt = BK.get_periodic_orbit(iter, state)
 	return (max = maximum(xtt[1, :]),
 		min = minimum(xtt[1, :]),
-		period = BK.getperiod(probpo, x, par))
+		period = BK.getperiod(iter, state))
 end
 
 function plotPO(ax, x, p; iter, state, k...)
-	probpo = BK.getprob(iter)
-	par = BK.getparams(iter, state)
-	xtt = BK.get_periodic_orbit(probpo, x, par)
+	xtt = BK.get_periodic_orbit(iter, state)
 	lines!(ax, xtt.t, xtt[1, :]; label = "x", k...)
 	lines!(ax, xtt.t, xtt[2, :]; label = "y", k...)
 	lines!(ax, xtt.t, xtt[3, :]; label = "z", k...)
@@ -278,12 +274,10 @@ f
 Finally, we compute the automatic bifurcation diagram of periodic orbits starting from `br_po`. The function `bifurcationdiagram` recursively branches at branch points and period-doubling points. We use a filter to avoid branches with a too large period.
 
 ```@example TUTFREIRE
-function filter_bp(_, _, pt)
-	return BK.saved_solution(pt.x)[end] < 20 # limit period
-end
+filter_bp(_, _, pt) = BK.saved_solution(pt.x)[end] < 100 # limit the period
 
 bd_po = @time BK.bifurcationdiagram(deepcopy(br_po.prob), deepcopy(br_po), 4,
-	BK.ContinuationPar(BK.getcontparams(br_po2);
+	BK.ContinuationPar(BK.getcontparams(br_po);
 		dsmax = 0.005, p_min = -0.7, max_steps = 100);
 	normC = BK.norminf,
 	bothside = Val(true),
@@ -302,3 +296,6 @@ nothing #hide
 f, ax = BK.plot(bd_po, dash_unstable_style = true)
 f
 ```
+
+# Reference
+[^Freire]:> Freire, E., Rodriguez-Luis, A. J., Gamero, E., & Ponce, E. (1993). A case study for homoclinic chaos in an autonomous electronic circuit: A trip from Takens-Bogdanov to Hopf-Šil'nikov. Physica D: Nonlinear Phenomena, 62(1-4), 230-253. [doi:10.1016/0167-2789(93)90284-8](https://doi.org/10.1016/0167-2789(93)90284-8)
